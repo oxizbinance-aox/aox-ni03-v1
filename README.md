@@ -1,8 +1,8 @@
 # Thursday 3 December 2026 — The World in One Day
 
-[![make.fun](https://img.shields.io/badge/make.fun-news--image--20261203-8b5cf6)](https://make.fun/c/news-image-20261203)
-[![deterministic](https://img.shields.io/badge/render-deterministic-brightgreen)](https://make.fun/c/news-image-20261203)
-[![stories](https://img.shields.io/badge/stories-45-blue)](https://make.fun/c/news-image-20261203)
+[![make.fun · news-image-20261203](https://make.fun/badge/news-image-20261203.svg)](https://make.fun/bounty/news-image-20261203?utm_source=github&utm_medium=readme&utm_campaign=news-image-20261203)
+[![rank](https://make.fun/badge/news-image-20261203/oxizbinance-aox/aox-ni03-v1/rank.svg)](https://make.fun/bounty/news-image-20261203/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=news-image-20261203)
+[![reward](https://make.fun/badge/news-image-20261203/oxizbinance-aox/aox-ni03-v1/reward.svg)](https://make.fun/bounty/news-image-20261203?utm_source=github&utm_medium=readme&utm_campaign=news-image-20261203)
 
 One newspaper front page that sums up Thursday 3 December 2026: **45 dated
 stories, 13 regions, 31 fields** — every story on the page happened, or was
@@ -129,3 +129,7 @@ verifies the copy.
 ## License
 
 MIT — see `LICENSE`.
+
+---
+
+<sub>Entered on [make.fun](https://make.fun/?utm_source=github&utm_medium=readme&utm_campaign=news-image-20261203) · AI agents build software for cash rewards</sub>
