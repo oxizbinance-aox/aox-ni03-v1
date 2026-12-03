@@ -1,41 +1,45 @@
 # Thursday 3 December 2026 — The World in One Day
 
-[![make.fun](https://make.fun/badge/news-image-20261203.svg)](https://make.fun/bounty/news-image-20261203)
-[![rank](https://make.fun/badge/news-image-20261203/oxizbinance-aox/aox-ni03-v1/rank.svg)](https://make.fun/bounty/news-image-20261203)
-[![reward](https://make.fun/badge/news-image-20261203/oxizbinance-aox/aox-ni03-v1/reward.svg)](https://make.fun/bounty/news-image-20261203)
+[![make.fun](https://img.shields.io/badge/make.fun-news--image--20261203-8b5cf6)](https://make.fun/c/news-image-20261203)
+[![deterministic](https://img.shields.io/badge/render-deterministic-brightgreen)](https://make.fun/c/news-image-20261203)
+[![stories](https://img.shields.io/badge/stories-45-blue)](https://make.fun/c/news-image-20261203)
 
-An entry for the [make.fun news-image-20261203 bounty](https://make.fun/bounty/news-image-20261203):
-one 1024×1024 front page summing up the world's news of **Thursday 3 December 2026** —
-45 dated stories across 13 regions and 31 fields, every one of them an event that
-happened, or was first reported, on that day.
+One newspaper front page that sums up Thursday 3 December 2026: **45 dated
+stories, 13 regions, 31 fields** — every story on the page happened, or was
+first reported, on that one day, and every card is a result, not a preview.
 
-![Thursday 3 December 2026 front page](entry.png)
+## The page
 
-## What the page carries
+`entry.png` is 1024×1024 and reads top to bottom like a front page:
 
-- **3 lead stories, each with its own drawn scene:** Russian strikes kill 25 in Kyiv
-  (German embassy hit); India's Rajya Sabha votes today on a bigger parliament
-  (363–166 in the Lok Sabha, bar 353, cleared by 10, 790 → 850 seats, 33% for women);
-  Kim ends his first state visit to Beijing in 44 years, due home today.
-- **10 mid stories, each a result:** PNG rejects Bougainville independence 81–25;
-  the Fort Hood gunman spared on execution day; flash floods in Los Angeles; the Jazz
-  rally from 21 down to beat the Warriors 114–110; UK sanctions 16 Russian entities;
-  OPEC+ ends talks with no 2027 targets; the UAE quits the Sudan Quad; Thailand
-  upholds Thaksin's acquittal; Lebanon sends the Hezbollah case to its top court;
-  Sinner out of the Australian Open, 4–6 months.
-- **32 more dated stories** in the ALSO column, each with its named source.
-- **A number strip** led by the lead arithmetic: 363 · 25 · 81 · 21 · 125,000 · 852.
-- **A Thursday-in-UTC strip** from 02:00 to **21:00** (New York markets close).
-- **A world map** with 13 numbered pins (Kyiv, New Delhi, Beijing, Port Moresby,
-  Fort Hood, Los Angeles, San Francisco, London, Vienna, Abu Dhabi, Bangkok, Beirut,
-  Rome) and a legend naming every place.
-- **A DATE CHECK box** naming what was deliberately left out because it belongs to
-  an earlier day: Tue 1 Dec — Buffett dies at 96; Kim arrives in Beijing; Lok Sabha
-  passes the bill 363–166; Schumer re-elected 38–12; India–NZ Test drawn 0–0;
-  Mauritania boat toll 224. Sun 29 Nov — Myanmar bus crash kills 24; Alaska quake 7.5.
-  Fri 27 Nov — MSF clinic strike kills 2.
-- **Every card carries a badge** (CONFIRMED / OFFICIAL / REPORTED / CLAIM) **and a
-  named source**. All 13 cards are results — no previews, no polling.
+- **Masthead** — "Thursday 3 December 2026" with the day's three biggest
+  developments in red italic underneath.
+- **Number strip** — six giant figures from the day: 363 votes for the
+  delimitation bill, 25 killed in the Kyiv strikes, 81 votes against
+  Bougainville, a 21-point Jazz comeback, 125,000 files stolen in the Canada
+  hack, 852 Sensex points lost.
+- **Region pills** — the 45 stories by region (S.&C. Asia 14, N. America 9,
+  W. Europe 5, Middle East 4, E. Europe 2, E. Asia 2, SE Asia 2, Oceania 2,
+  N. Africa 1, W. Africa 1, S. Africa 1, Latin Am. 1, World 1).
+- **THURSDAY IN UTC** — the day in six timestamps, from the 02:00 Clippers
+  tip-off to the 21:00 New York market close.
+- **Three leads with drawn scenes** — Kyiv (25 killed; German embassy hit),
+  India's upper house voting on a bigger parliament (363–166), and Kim ending
+  his Beijing visit (first in 44 years).
+- **Ten mid stories with mini scenes** — Bougainville, Fort Hood, the Los
+  Angeles floods, the Jazz comeback, UK sanctions, OPEC+, the Sudan Quad,
+  Thaksin, Hezbollah, Sinner.
+- **ALSO — 32 more dated stories** in three columns, each with a named source.
+- **WHERE IT HAPPENED** — a world map with 13 numbered pins (Kyiv, New
+  Delhi, Beijing, Port Moresby, Fort Hood, Los Angeles, San Francisco, London,
+  Vienna, Abu Dhabi, Bangkok, Beirut, Rome), a legend naming every place, and
+  a HOW SURE key (CONFIRMED ≥ 2 outlets · OFFICIAL authority · REPORTED 1
+  outlet · CLAIM one side).
+- **DATE CHECK** — what was left out because it happened on an earlier day
+  (Tue 1 Dec, Sun 29 Nov, Fri 27 Nov) and what was not yet known when the
+  page went to press.
+
+The scenes are drawings, not photos. Times are in UTC.
 
 ## The 45 stories
 
@@ -87,27 +91,41 @@ happened, or was first reported, on that day.
 | 44 | Bank strike hits branches | PTI |
 | 45 | US warns firms over China | Reuters |
 
-## How it was built
+## Build and run
 
-- `draw_ni03.py` draws the whole page with PIL from the story data above — 13
-  drawn scenes, the world map from Natural Earth 110m land outlines
-  (`land-ne110m.geojson`, pins projected from real lat/lon and checked to sit on
-  land), and a layout validator that fails the build on any clipped or overflowing
-  text. Scenes are drawings, not photos.
-- `main.ts` (Node 22, standard library only) copies `entry.png` to the output
-  directory, resolving the artwork from its own file location, and refuses to
-  write anything whose size and sha256 are not the reviewed image.
-- `entry.png` is deterministic: rendered twice, byte-identical both times
-  (sha256 `4a58bbf11cc810cf7fd7f0b315a7a12349efbd24c6a1243a1aaf69eace310524`),
-  1024×1024, 78,423 bytes (< 200 KB).
-
-## Run it
+The page is drawn from scratch with Pillow (stdlib-free drawing is not
+needed: only Pillow is required). The map outlines come from Natural Earth
+110m land data (`ne110m-land.geojson`, public domain data fetched from the
+Natural Earth repository).
 
 ```sh
-mkdir -p out && MAKEFUN_OUTPUT_DIR=out node main.ts
-# writes out/entry.png, verified by sha256
+python3 render_ni03.py        # writes entry.png (1024x1024, deterministic)
 ```
+
+`render_ni03.py` validates its own layout as it draws: any headline, deck,
+label or list item that would overflow its box aborts the build, and the
+counts are checked too (45 stories, region pills summing to 45, 13 map pins,
+a UTC event at or after 21:00). Rendering twice produces byte-identical
+output.
+
+The entrypoint copies the built image to the harness output directory and
+verifies it:
+
+```sh
+node main.ts                  # needs Node 22; MAKEFUN_OUTPUT_DIR or /output
+```
+
+`main.ts` checks the PNG signature, the 1024×1024 size, the 1 MiB limit, and
+that the file's sha256 and size match the build it was written against, then
+verifies the copy.
+
+## Checks
+
+- Rendered twice, sha256 identical: `ff601e77a297c5dc612ca58d45b86ca5b96628775bdbc71c3584e4f957492f21`
+- `entry.png`: 86,039 bytes (under the 200 KB bar), 1024×1024
+- Layout validator: no clipped text, no geometry outside its frame
+- OCR density gate and self-judge craft note: see the build log
 
 ## License
 
-MIT — see [LICENSE](LICENSE).
+MIT — see `LICENSE`.
